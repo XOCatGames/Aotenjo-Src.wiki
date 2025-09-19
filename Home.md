@@ -1,7 +1,7 @@
 Welcome to the Aotenjo-Src wiki!
 欢迎, 新的挖井人
 
-1. Getting Started 快速上手
+[1. Getting Started 快速上手](https://github.com/XOCatGames/Aotenjo-Src/wiki/1.-Getting-Started-%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B)
 2. Scoring Effects 计分效果
 3. Custom Artifacts 自定义遗物
 4. Custom Patterns 自定义番种
