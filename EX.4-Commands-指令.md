@@ -26,6 +26,7 @@ addSlot | addSlot 3 | 增加 3 个遗物槽位 / Add artifact slots
 giveDiscard | giveDiscard 5 | 增加 5 次弃牌机会 / Add discard chances
 setAscensionLevel | setAscensionLevel 8 | 设置进阶等级为 天级 / Set ascension level
 setCorrupted | setCorrupted 0-4 | 将手牌第 0–4 张牌设为腐化 / Corrupt tiles by index
+setMat | setMat 0-13 agate | 将手牌第 0-13 张牌设为玛瑙牌 / Set tiles materials by index
 unlockAllYakus | unlockAllYakus | 解锁全部番种 / Unlock all Yakus
 seed | seed | 输出当前运行种子 / Print current run seed
 help | help | 显示所有可用指令 / List all commands
