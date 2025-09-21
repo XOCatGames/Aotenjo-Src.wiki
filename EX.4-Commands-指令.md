@@ -19,7 +19,7 @@ give | give jade_mirror | 给玩家指定遗物/ Give artifact
 giveGadget | giveGadget rice| 给玩家指定小道具 / Give player a gadget
 addBaseFu | addBaseFu 0 20 | 给手牌第 0 张牌增加 20 符 / Add Fu to tile index
 upgradeYaku | upgradeYaku QingYiSe 3 | 升级指定番种到指定等级 / Upgrade Yaku to level
-setLevel | setLevel 5 | 将玩家等级设置为 5 / Set current level
+setLevel | setLevel 5 | 将当前关卡设置为 南风东 / Set current level
 setBoss | setBoss Heartless [hard] | 设置当前 Boss，支持 hard 参数 / Set current boss (with optional hard mode)
 passLevel | passLevel | 跳过当前关卡，直接结算胜利 / Skip current level
 addSlot | addSlot 3 | 增加 3 个遗物槽位 / Add artifact slots
