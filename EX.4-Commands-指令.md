@@ -4,7 +4,7 @@
 <h2>1. 启用控制台 / Enable Console</h2>
 <p>在代码中启用控制台：<br>
 Enable the console in code:</p>
-<pre><code class="language-csharp">CS.Aotenjo.Constants.CONSOLE_ENABLED = true;
+<pre><code class="language-csharp">CS.Constants.CONSOLE_ENABLED = true;
 </code></pre>
 <p>进入游戏后按F2即可使用输入框调用调试命令。<br>
 Press <strong>F2</strong> in-game to open the input field and run debug commands.</p>
