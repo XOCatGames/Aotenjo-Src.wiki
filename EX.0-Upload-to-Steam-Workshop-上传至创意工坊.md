@@ -1,5 +1,7 @@
 **NOTE: 此功能将在0.5.0.3版本更新后可用 / This section will apply after version 0.5.0.3**
+
 **NOTE: 此功能将在0.5.0.3版本更新后可用 / This section will apply after version 0.5.0.3**
+
 **NOTE: 此功能将在0.5.0.3版本更新后可用 / This section will apply after version 0.5.0.3**
 ### 上传到 Steam 创意工坊  
 在上传模组之前，请确保你已经**签署了 [Steam 创意工坊法律协议](https://steamcommunity.com/workshop/workshoplegalagreement/)**。签署后，你就可以使用游戏内**上传至创意工坊**按钮来提交你的模组。  
