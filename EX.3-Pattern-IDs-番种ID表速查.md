@@ -1,119 +1,182 @@
-Enum Value | 中文名 | English Name
--- | -- | --
-Base | 底和 | Base
-YiBanGao | 一般高 | Pure Double Sequence
-LianLiu | 连六 | Short Straight
-XiXiangFeng | 喜相逢 | Mixed Double Sequence
-LaoShaoFu | 老少副 | Two Terminal Sequences
-PingHu | 平和 | All Sequences
-SanSeSanBuGao | 三色三步高 | Mixed Shifted Sequences
-SanSeSanTongShun | 三色三同顺 | Mixed Triple Sequence
-YiSeSanTongShun | 一色三同顺 | Pure Triple Sequence
-YiSeSiTongShun | 一色四同顺 | Pure Quadruple Sequence
-YiSeSanBuGao | 一色三步高 | Pure Shifted Sequences
-HuaLong | 花龙 | Mixed Straight
-QingLong | 清龙 | Pure Straight
-SanSeShuangLongHui | 三色双龙会 | Three-Suited Terminal Chows
-YiSeShuangLongHui | 一色双龙会 | Pure Terminal Chows
-LianQiDui | 连七对 | Seven Shifted Pairs
-DuanYao | 断幺 | All Simples
-QuanDaiYao | 全带幺 | All Terminals & Honors
-QuanDaiWu | 全带五 | All Fives
-DaYuWu | 大于五 | Above Five
-XiaoYuWu | 小于五 | Below Five
-QuanDa | 全大 | Upper Tiles
-QuanZhong | 全中 | Middle Tiles
-QuanXiao | 全小 | Lower Tiles
-TuiBuDao | 推不倒 | Reversible Tiles
-QingYiSe | 清一色 | Full Flush
-HunYiSe | 混一色 | Half Flush
-ZiYiSe | 字一色 | All Honors
-WuMenQi | 五门齐 | All Types
-QueYiMen | 缺一门 | One Voided Suit
-WuZi | 无字 | No Honors
-LyuYiSe | 绿一色 | All Green
-JiuLianBaoDeng | 九莲宝灯 | Nine Gates
-JianKe | 箭刻 | Dragon Pung
-MenFengKe | 门风刻 | Seat Wind
-QuanFengKe | 圈风刻 | Prevalent Wind
-SanFengKe | 三风刻 | Big Three Winds
-ShuangJianKe | 双箭刻 | Two Dragon Triplet
-HunYaoJiu | 混幺九 | Terminals & Honors
-XiaoSanYuan | 小三元 | Little Three Dragons
-XiaoSiXi | 小四喜 | Little Four Winds
-ShuangTongZiKe | 双同字刻 | Double Honor Triplet
-DaSanYuan | 大三元 | Big Three Dragons
-DaSiXi | 大四喜 | Big Four Winds
-QingYaoJiu | 清幺九 | All Terminals
-SanTongZiKe | 三同字刻 | Triple Honor Triplet
-SiTongZiKe | 四同字刻 | Quadruple Honor Triplet
-YiSeSanJieGao | 一色三节高 | Pure Shifted Triplet
-YiSeSiJieGao | 一色四节高 | Pure Shifted Triplet(4)
-ShuangKe | 双刻 | Double Triplet
-SanKe | 三刻 | Triple Triplet
-SiKe | 四刻 | Quadruple Triplet
-SiGuiYi | 四归一 | Four of a Kind
-WuGuiYi | 五归一 | Five of a Kind
-DuoGuiYi | 多归一 | Multiple of a Kind
-ShuangSeShuangTongKe | 双色双同刻 | Mixed Double Triplet
-SanSeSanTongKe | 三色三同刻 | Mixed Triple Triplet
-QuanShuangKe | 全双刻 | All Even Triplet
-YiSeShuangTongKe | 一色双同刻 | Pure Double Triplet
-YiSeSanTongKe | 一色三同刻 | Pure Triple Triplet
-YiSeSiTongKe | 一色四同刻 | Pure Quadruple Triplet
-YiSeSiBuGao | 一色四步高 | Pure Shifted Chows (4)
-JingTongShun | 镜同顺 | Symmetric Sequence
-JingTongKe | 镜同刻 | Symmetric Pung
-BaiWanShi | 百万石 | Million Stones
-Gang | 杠 | Kong
-ShuangGang | 双杠 | Double Kong
-SanGang | 三杠 | Triple Kong
-SiGang | 四杠 | Quadruple Kong
-LiangBanGao | 两般高 | Two Shifted Sequences
-QiDui | 七对 | Seven Pairs
-ShiSanYao | 十三幺 | Thirteen Orphans
-SanSeSanJieGao | 三色三节高 | Mixed Shifted Triplet
-DuanHong | 断红 | No Reds
-JinMenQiao | 金门桥 | Golden Gate Bridge
-QiXingDui | 七星对 | Seven Star Pairs
-SanYuanDui | 三元对 | Triple Dragon Pairs
-SiXiDui | 四喜对 | Four Winds Pairs
-TiaoPaiKe | 跳牌对 | Skip-Tile Pung
-JinPaiKe | 筋牌对 | Bamboo-Tile Pung
-DinSanKe | 顶三刻 | Top Triple Pung
-JiangDui | 将对 | Jianghu
-SanSeTiaoPaiKe | 三色跳牌刻 | Three-Suit Skip Triplet
-SanSeJinPaiKe | 三色筋牌刻 | Three-Suit Bamboo Triplet
-SanSeDinSanKe | 三色顶三刻 | Three-Suit Top Triplet
-SiTiaoPaiKe | 四跳牌刻 | Four Skip Triplet
-DaCheLun | 大车轮 | Big Wheel
-XiaoCheLun | 小车轮 | Little Wheel
-DaZhuLin | 大竹林 | Big Bamboo Forest
-XiaoZhuLin | 小竹林 | Little Bamboo Forest
-DaShuLin | 大数邻 | Big Number Neighbors
-XiaoShuLin | 小数邻 | Small Number Neighbors
-ChunQuanDaiYao | 纯全带幺 | Pure Outside Hand
-QingDongMen | 青洞门 | A no Domon
-HongKongQue | 红孔雀 | Red Peacock
-TianDiChuangZao | 天地创造 | The Beginning Of The Cosmos
-ShuangTongZiShun | 双同字顺 | Double Honor Sequence
-SanTongZiShun | 三同字顺 | Triple Honor Sequence
-SiTongZiShun | 四同字顺 | Quadruple Honor Sequence
-SiFengShun | 四喜顺 | Four Wind Sequence
-QiTongDui | 同七对 | Same Seven Pairs
-ZhengHua | 正花 | Standard Flower
-YiTaiHua | 一台花 | One-Stage Flower
-BaXianGuoHai | 八仙过海 | Eight Immortals Crossing
-QuanDan | 全单 | All Odd
-WuFanHu | 无番和 | Chicken Hand
-YinYangShun | 阴阳顺 | Yin-Yang Sequence
-YinKou | 阴扣 | Yin Kong
-YinYangLong | 阴阳龙 | Yin-Yang Dragon
-NaiHeQiao | 奈何桥 | Bridge of Helplessness
-LiangJieQiao | 两界桥 | Bridge Between Worlds
-YinYangSanBuGao | 阴阳三步高 | Yin-Yang Shifted Sequences
-YinYangLiangBanGao | 阴阳两般高 | Yin-Yang Double Sequence
-LongQiDui | 龙七对 | Dragon Seven Pairs
-ShuangLongQiDui | 双龙七对 | Double Dragon Seven Pairs
-SanLongQiDui | 三龙七对 | Triple Dragon Seven Pairs
-CustomYaku | 自定义番种 | Custom Yaku
+> 本页同步自[中英双语模组手册](https://github.com/XOCatGames/Aotenjo-Src/blob/main/README.md)，源码基准和验证边界见 [Source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/SOURCE.md) / [Validation](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/VALIDATION.md)。
+> Mirrored from the current bilingual handbook; source baseline and test scope are linked above.
+
+# ID 目录 / ID catalogs
+
+[中文番种教程](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/zh/yakus.md) · [English yaku guide](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/en/yakus.md)
+
+## 番种包 / Yaku packs
+
+来自当前 YakuPacks.json 的列表顺序；API 接受 index，不能把显示名称当索引。
+List order from the current YakuPacks.json. The API takes the index, not the display name.
+
+| index | id | name |
+| --- | --- | --- |
+| 0 | 0 | `wind` |
+| 1 | 1 | `forest` |
+| 2 | 2 | `fire` |
+| 3 | 3 | `mountain` |
+| 4 | 4 | `sanyuan` |
+| 5 | 5 | `bugao` |
+| 6 | 6 | `tongse` |
+| 7 | 7 | `lianke` |
+| 8 | 8 | `sifeng` |
+| 9 | 9 | `lianshun` |
+| 10 | 10 | `qimen` |
+| 11 | 11 | `tongke` |
+| 12 | 12 | `yaojiu` |
+| 13 | 13 | `tongshun` |
+| 14 | 14 | `jushu` |
+| 15 | 15 | `jupai` |
+
+## 内置番种 / Built-in yakus
+
+传入枚举名称，区分拼写；CustomYaku 是占位标记，不是一个具体自定义番种。
+Use the enum spelling. CustomYaku is a marker, not a concrete custom yaku.
+
+[源枚举 / Source enum](https://github.com/XOCatGames/Aotenjo-Src/blob/main/src/HandAndTile/Yaku/FixedYakuType.cs)
+
+```text
+Base
+YiBanGao
+LianLiu
+XiXiangFeng
+LaoShaoFu
+PingHu
+SanSeSanBuGao
+SanSeSanTongShun
+YiSeSanTongShun
+YiSeSiTongShun
+YiSeSanBuGao
+HuaLong
+QingLong
+SanSeShuangLongHui
+YiSeShuangLongHui
+LianQiDui
+DuanYao
+QuanDaiYao
+QuanDaiWu
+DaYuWu
+XiaoYuWu
+QuanDa
+QuanZhong
+QuanXiao
+TuiBuDao
+QingYiSe
+HunYiSe
+ZiYiSe
+WuMenQi
+QueYiMen
+WuZi
+LyuYiSe
+JiuLianBaoDeng
+JianKe
+MenFengKe
+QuanFengKe
+SanFengKe
+ShuangJianKe
+HunYaoJiu
+XiaoSanYuan
+XiaoSiXi
+ShuangTongZiKe
+DaSanYuan
+DaSiXi
+QingYaoJiu
+SanTongZiKe
+SiTongZiKe
+YiSeSanJieGao
+YiSeSiJieGao
+ShuangKe
+SanKe
+SiKe
+SiGuiYi
+WuGuiYi
+DuoGuiYi
+ShuangSeShuangTongKe
+SanSeSanTongKe
+QuanShuangKe
+YiSeShuangTongKe
+YiSeSanTongKe
+YiSeSiTongKe
+YiSeSiBuGao
+JingTongShun
+JingTongKe
+BaiWanShi
+Gang
+ShuangGang
+SanGang
+SiGang
+LiangBanGao
+QiDui
+ShiSanYao
+SanSeSanJieGao
+DuanHong
+JinMenQiao
+QiXingDui
+SanYuanDui
+SiXiDui
+TiaoPaiKe
+JinPaiKe
+DinSanKe
+JiangDui
+SanSeTiaoPaiKe
+SanSeJinPaiKe
+SanSeDinSanKe
+SiTiaoPaiKe
+DaCheLun
+XiaoCheLun
+DaZhuLin
+XiaoZhuLin
+DaShuLin
+XiaoShuLin
+ChunQuanDaiYao
+QingDongMen
+HongKongQue
+TianDiChuangZao
+ShuangTongZiShun
+SanTongZiShun
+SiTongZiShun
+SiFengShun
+QiTongDui
+ZhengHua
+YiTaiHua
+BaXianGuoHai
+QuanDan
+WuFanHu
+YinYangShun
+YinKou
+YinYangLong
+NaiHeQiao
+LiangJieQiao
+YinYangSanBuGao
+YinYangLiangBanGao
+LongQiDui
+ShuangLongQiDui
+SanLongQiDui
+CustomYaku
+YiSeWuTongShun
+YiSeWuTongKe
+YiSeWuJieGao
+YiSeWuBuGao
+WuGang
+WuKe
+ZhenWuMenQi
+ZhenJiuLianBaoDeng
+ZhenYiSeShuangLongHui
+ZhenSanSeShuangLongHui
+WuTongZiKe
+LiGuLiGu
+YiShiSanYao
+```
+
+## 常用材质组 / Built-in material sets
+
+`basic`, `ore`, `porcelain`, `monsters`, `woods`, `desserts`, `mech_parts`.
+
+[全部材质与查找规则 / Materials and lookup rules](https://github.com/XOCatGames/Aotenjo-Src/blob/main/src/HandAndTile/Tile/TileProperties/TileMaterial/TileMaterial.cs)
+
+## 内置字体 / Built-in fonts
+
+`plain`, `blue`, `red`, `neon`, `colorless` (lookup also accepts `_font`).
+
+[字体源码 / Font source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/src/HandAndTile/Tile/TileProperties/TileFont/TileFont.cs)

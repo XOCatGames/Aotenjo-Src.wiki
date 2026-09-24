@@ -1,186 +1,78 @@
-# `Tile` 类 / `Tile` Class
+> 本页同步自[中英双语模组手册](https://github.com/XOCatGames/Aotenjo-Src/blob/main/README.md)，源码基准和验证边界见 [Source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/SOURCE.md) / [Validation](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/VALIDATION.md)。
+> Mirrored from the current bilingual handbook; source baseline and test scope are linked above.
 
-麻将牌（Tile）是游戏的核心元素，每一张牌都带有花色、序号、牌体、颜色、状态以及变换信息。
-Tiles are the fundamental unit in Mahjong. Each tile carries information such as category, order, material, font, mask, and applied transformations.
+[中文对象速查与食谱](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/zh/cookbook.md) · [English object guide and recipes](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/en/cookbook.md)
 
----
+C# 公开声明不等于每个平台都已生成 Lua/AOT 绑定；优先使用教程演示的接口。
 
-## 构造函数 / Constructors
+Public C# declarations do not guarantee Lua/AOT bindings on every platform; start with the demonstrated APIs.
+
+## Tile
+
+Namespace: `Aotenjo` · [源码 / source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/src/HandAndTile/Tile/Tile.cs)
 
 ```csharp
-Tile(Category category, int order)
-Tile(Category category, int order, TileProperties properties)
-Tile(Tile tile)               // Copy constructor
-Tile(string representation)   // e.g. "1m", "9s", "5z"
-```
-
-* `category`：牌的花色，例如万(Wan)、索(Suo)、饼(Bing)。
-* `order`：牌的序号，例如 1–9。
-* `properties`：牌的属性（牌体、颜色、状态）。
-* `representation`：Riichi 格式的简写字符串。
-
----
-
-## 基础方法 / Core Methods
-
-### `double GetBaseFu()`
-
-返回该牌的基础符数。数字牌基于序号计算，字牌固定为 10。
-Returns the base fu value of the tile. Numbered tiles are calculated based on order, honor tiles are fixed at 10.
-
----
-
-### `Category GetCategory()`
-
-返回该牌的当前花色（可能经过 `TileTransform` 修改）。
-Returns the current category of the tile (transforms may override).
-
-### `int GetOrder()`
-
-返回该牌的当前序号（可能经过 `TileTransform` 修改）。
-Returns the current order of the tile (transforms may override).
-
-### `int GetBaseOrder()`
-
-返回最初始的序号，不受变换影响。
-Returns the original base order (ignores transforms).
-
-### `Category GetBaseCategory()`
-
-返回最初始的花色，不受变换影响。
-Returns the original base category (ignores transforms).
-
----
-
-## 判断方法 / Check Methods
-
-### `bool IsYaoJiu(Player player)`
-
-判断该牌是否为幺九牌。
-Checks whether this tile is Non-Simple (terminal/honor).
-
-### `bool IsHonor(Player player)`
-
-判断该牌是否为字牌。
-Checks whether this tile is an honor tile.
-
-### `bool IsNumbered()`
-
-判断是否为数牌（万/索/饼）。
-Checks whether the tile is a numbered tile (Wan/Suo/Bing).
-
-### `bool CompactWith(Tile other)`
-
-判断与另一张牌是否相同（花色与序号相同）。
-Checks if this tile matches another tile (same category and order).
-
-### `bool Succ(Tile other)`
-
-判断另一张牌是否是自己的后一位。
-Checks if another tile is the successor of this one in a sequence.
-
----
-
-## 属性修改 / Property Modification
-
-这些方法通常需要传入 `Player` 参数，以便遗物或事件系统拦截。
-These methods usually take `Player` as parameter so that artifacts or events can intercept changes.
-
-* `SetMaterial(TileMaterial newMaterial, Player player, bool isCopy = false)`
-* `SetFont(TileFont newFont, Player player, bool isCopy = false)`
-* `SetMask(TileMask newMask, Player player, bool isCopy = false)`
-* `AddMask(TileMask newMask, Player player, bool isCopy = false)`
-* `SetProperties(TileProperties newProperties, Player player, bool isCopy = false)`
-* `ModifyOrder(int v, Player player)`
-* `ModifyCategory(Category category, Player player)`
-* `ModifyCarvedDesign(Tile tile, Player player)`
-
----
-
-## 颜色相关 / Color Checks
-
-* `bool ContainsRed(Player player)`
-* `bool ContainsGreen(Player player)`
-* `bool ContainsBlue(Player player)`
-* `bool ContainsNoColor(Player player)`
-* `bool FulfillAllGreen(Player player)`
-
-这些方法用于判断牌是否包含特殊颜色（赤、绿、蓝等），与字体和遗物有关。
-These methods determine if the tile contains special colors (red, green, blue), affected by font and artifacts.
-
----
-
-## 变换 / Transforms
-
-* `AddTransform(TileTransform transform, Player player)`
-* `ClearTransform(Player player)`
-* `GetLastTransform()`
-* `GetTransforms()`
-
-通过 `TileTransform`，可以在运行时动态改变牌的显示和判定，一般为小道具所使用。
-`TileTransform` allows dynamic runtime modification of tile appearance and behavior, usually applied by gadgets.
-
----
-
-## 显示 / Display
-
-* `string GetLocalizedName(Func<string, string> loc)`
-  返回本地化后的牌名。
-  Returns localized name of the tile.
-
-* `string GetSpriteString()`
-  返回用于 TMP 富文本 `<sprite>` 标签的字符串。
-  Returns TMP sprite tag string for rendering tile icon in text.
-
-* `Pair<Category, int> GetLastVisibleDisplay()`
-  返回最后可见的显示花色与序号。
-  Returns the last visible display (category, order).
-
----
-
-## 枚举 / Enums
-
-### `Tile.Category`
-
-* `Wan` (万 Characters)
-* `Suo` (索 Bamboos)
-* `Bing` (饼 Dots)
-* `Feng` (风牌 Winds)
-* `Jian` (箭牌 Dragons)
-* `SiJi` (四季 Seasons)
-* `JunZi` (君子 Flowers)
-* `SiYi` (四艺 Arts)
-* `SiYe` (四业 Jobs)
-
-辅助函数 / Static Methods：
-
-* `CategoryIsNumbered(Category cat)` → 是否为数牌
-* `CategoryToInteger(Category cat)` → 转为整数序号
-* `CategoryToNameKey(Category cat)` → 转为本地化 Key
-* `GetCategoryFromChar(char c, int order)` → 从字符获取花色, (s/m/p/z) => (索/万/饼/字) (s/m/p/z) => (Bamboo/Character/Dot/Honor)
-* `GetCharFromCategory(Category cat)` → 花色转字符
-
----
-
-## 示例 / Example
-
-### Lua: 获取牌的基础符 / Getting Base Fu
-
-```lua
-local tile = CS.Aotenjo.Tile(CS.Aotenjo.Tile.Category.Wan, 1)
-print(tile:GetBaseFu())  -- 输出符底 / Output Base Fu
-```
-
-### Lua: 修改牌体 / Change Tile Material
-
-```lua
-tile:SetMaterial(CS.Aotenjo.TileMaterial.Jade(), player, false)
-```
-
-### Lua: 判断是否幺九牌 / Determine whether the tile is Non-Simple
-
-```lua
-if tile:IsYaoJiu(player) then
-    print("This is a terminal/honor tile")
-end
+public Tile(Tile tile);
+public virtual Tile Copy();
+public Tile(Category category, int order);
+public Tile(Category category, int order, TileProperties properties);
+public virtual double GetBaseFu();
+public Category GetCategory();
+public int GetOrder();
+public virtual bool IsYaoJiu(Player player);
+public virtual bool IsHonor(Player player);
+public Tile SetMaterial(TileMaterial newMaterial, Player player, bool isCopy = false);
+public Tile SetFont(TileFont newFont, Player player, bool isCopy = false);
+public Tile SetMask(TileMask newMask, Player player, bool isCopy = false);
+public Tile AddMask(TileMask newMask, Player player, bool isCopy = false);
+public Tile SetProperties(TileProperties toBecome, Player player, bool isCopy = false);
+public Tile(String representation);
+public virtual void SubscribeToPlayerEvents(Player player);
+public virtual void UnsubscribeFromPlayer(Player player);
+public override String ToString();
+public virtual int CompareTo(Tile o);
+public virtual bool CompatWith(Tile cand);
+public bool CompatWith(string representation);
+public virtual bool IsSameCategory(Tile cand);
+public virtual bool CompatWithCategory(Category cat);
+public virtual bool IsSameOrder(Tile cand);
+public virtual bool Succ(Tile a);
+public bool IsNumbered();
+public bool IsNumbered(int ord);
+public static bool CategoryIsNumbered(Category tileCategory);
+public static int CategoryToInteger(Category category);
+public static string CategoryToNameKey(Category category);
+public static Category GetCategoryFromChar(char c, int ord);
+public static char GetCharFromCategory(Category category);
+public bool IsRotationalSymmetric();
+public virtual Pair<Category, int> GetLastVisibleDisplay();
+public bool ContainsBlue(Player player);
+public bool ContainsRed(Player player);
+public bool ContainsGreen(Player player);
+public bool FulfillAllGreen(Player player);
+public bool ContainsNoColor(Player player);
+public Tile ModifyOrder(int v, Player player);
+public Tile SetOrderForced(int v);
+public Tile ModifyCategory(Category category, Player player);
+public Tile SetCategoryForced(Category category);
+public Tile ModifyCarvedDesign(Tile tile, Player player);
+public Tile ModifyCarvedDesign(Category newCat, int newOrd, Player player);
+public int GetBaseOrder();
+public string GetLocalizedName(Func<string, string> loc);
+public string GetSpriteString();
+public bool IsModified();
+public Category GetBaseCategory();
+public void AddTransform(TileTransform tileTransform, Player player);
+public TileTransform GetLastTransform();
+public void Suppress(Player player);
+public bool CompatWithMaterial(TileMaterial mat, Player player);
+public void AppendToListUnusedEffect(Player player, Permutation perm, List<Effect> effects);
+public void AppendToListOnTileUnusedEffect(Player player, Permutation perm, List<Effect> effects, Tile onTile);
+public void AddTransformForced(TileTransform transform);
+public void ClearTransform(Player player);
+public List<TileTransform> GetTransforms();
+public virtual void AppendOnRoundEndEffects(Player player, Permutation permutation, List<IAnimationEffect> onRoundEndEffects);
+public void AppendDiscardEffects(Player player, Permutation permutation, List<IAnimationEffect> onDiscardTileEffects, bool withForce, Tile tile, bool isClone);
+public bool IsPlayerWind(Player player);
+public bool IsPrevalentWind(Player player);
 ```

@@ -1,52 +1,24 @@
-**NOTE: 此功能将在0.5.0.3版本更新后可用 / This section will apply after version 0.5.0.3**
+> 本页同步自[中英双语模组手册](https://github.com/XOCatGames/Aotenjo-Src/blob/main/README.md)，源码基准和验证边界见 [Source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/SOURCE.md) / [Validation](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/VALIDATION.md)。
+> Mirrored from the current bilingual handbook; source baseline and test scope are linked above.
 
-**NOTE: 此功能将在0.5.0.3版本更新后可用 / This section will apply after version 0.5.0.3**
+## 分享安装包与 Workshop
 
-**NOTE: 此功能将在0.5.0.3版本更新后可用 / This section will apply after version 0.5.0.3**
-### 上传到 Steam 创意工坊  
-在上传模组之前，请确保你已经**签署了 [Steam 创意工坊法律协议](https://steamcommunity.com/workshop/workshoplegalagreement/)**。签署后，你就可以使用游戏内**上传至创意工坊**按钮来提交你的模组。  
-<img width="994" height="568" alt="image" src="https://github.com/user-attachments/assets/c2dcc10a-d922-4401-928c-9151da2c9cd6" />
+分享一个包含模组根目录的 ZIP，解压后直接有 `mods/你的文件夹/modinfo.json`。不要放入游戏 EXE、src、Unity Library、日志或自己的存档。每个示例包含 `img.png`，你可以换成自己的预览图；512×512以内是本教程的建议值，不是本次源码里验证出的服务端硬限制。
 
-请在 `modinfo.json` 文件中编辑模组的标题和描述。并在同一目录下放置一个**PNG 格式**、尺寸不超过 **512×512** 的预览图片，文件名必须是`img.png`。准备好后，点击 **上传至创意工坊** 按钮发布你的模组。  
-```
-├─ img.png
-├─ modinfo.json
-├─ script
-└─ texture
-```
-上传完成后，浏览器会自动打开创意工坊页面，你可以在此查看或更新模组的详细信息。模组默认会以**隐藏模式**上传——需要你手动将其更改为公开。
+安装并验证本地模组后，在游戏模组管理器选择它并点击上传至创意工坊。上传器使用 name、description、整个模组目录和根目录 `img.png`。Steam 需要已连接；按 Steam 提示完成必要的创作者协议。新项目以 Private 可见性创建，检查页面后再改为公开。
 
-上传后，模组会获得一个唯一的 **物品 ID（item ID）**，可以通过以下链接获取：  
-`https://steamcommunity.com/sharedfiles/filedetails/?id=[item_id]`  
+首次发布保留 Workshop 页面中的 item ID。后续在同一个模组清单里写 `"workshopId": "你的item ID"`，再次上传更新该项目；省略会创建新项目。只用自己的项目 ID。上传器不会替你验证 Lua。
 
-如果你想在之后更新模组，请在 `modinfo.json` 文件中添加以下一行：  
-```json
-"workshopId": "[item_id]"
-```
-然后再次上传。这样会更新现有的创意工坊项目，而不是创建一个新的模组。
+发布前完成上表，移除调试开关，说明测试过的游戏版本、模组版本、依赖、存档兼容范围和改动。最后在干净的 mods 目录解压你将分享的 ZIP 再测一次。
 
-<img width="688" height="163" alt="image" src="https://github.com/user-attachments/assets/78b517f5-4903-4da1-add0-bfbd0a1c2cdc" /> 
+## ZIP packages and Workshop
 
-### Upload Your Mod to Steam Workshop  
+Share a ZIP containing your mod's root folder. After extraction, the layout should be `mods/your_folder/modinfo.json`. Do not include the game executable, src, Unity Library, logs, or personal saves. Each example includes `img.png`; replace it with your preview. Keeping it within 512×512 is this tutorial's recommendation, not a server limit verified from this source.
 
-Before uploading your mod, make sure you have **signed the [Steam Workshop Legal Agreement](https://steamcommunity.com/workshop/workshoplegalagreement/)** — this is required for all creators. Once signed, you can use the in-game **Upload to Workshop** button to submit your mod.  
-<img width="1006" height="571" alt="image" src="https://github.com/user-attachments/assets/9f5d078d-e3f5-4f20-a051-8ac46677c95c" />
+After validating the local mod, select it in the game's mod manager and use Upload to Workshop. The uploader reads name, description, the complete mod folder, and root-level `img.png`. Steam must be connected; complete any creator agreements Steam requests. New items are created with Private visibility; review the item page before making it public.
 
-Edit your mod’s title and description in the `modinfo.json` file. Include a preview image in **PNG format**, no larger than **512×512**, named exactly **`img.png`**, and place it in the same directory as `modinfo.json`. Once everything is ready, click the **Upload to workshop** button to publish your mod.  
-```
-├─ img.png
-├─ modinfo.json
-├─ script
-└─ texture
-```
-After submission, your browser will open the Workshop page where you can review or update your item details. Your mod will be uploaded with **Hidden visibility** by default — you’ll need to change it manually. 
+Record the first upload's item ID. For updates, add `"workshopId": "your item ID"` to the same manifest and upload again. Omitting it creates a new item. Use only your own item ID. Uploading does not validate Lua.
 
-Once uploaded, your mod will have a unique **item ID**, accessible via  
-`https://steamcommunity.com/sharedfiles/filedetails/?id=[item_id]`.  
+Before publishing, complete the matrix, remove debug switches, and describe the tested game build, mod version, dependencies, save compatibility, and changes. Finally, extract the exact ZIP you will share into a clean mods directory and test once more.
 
-If you wish to update your mod later, add a line like  
-```json
-"workshopId": "[item_id]"
-```
-to your `modinfo.json` file and upload again. This will update the existing Workshop item instead of creating a new one.
-<img width="688" height="163" alt="image" src="https://github.com/user-attachments/assets/78b517f5-4903-4da1-add0-bfbd0a1c2cdc" />
+先完成[七个示例验收表](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/zh/testing.md)。 Complete the [acceptance matrix](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/en/testing.md) before publishing.

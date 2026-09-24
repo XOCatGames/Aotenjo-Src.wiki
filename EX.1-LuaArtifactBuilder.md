@@ -1,97 +1,44 @@
-## Tile 相关
+> 本页同步自[中英双语模组手册](https://github.com/XOCatGames/Aotenjo-Src/blob/main/README.md)，源码基准和验证边界见 [Source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/SOURCE.md) / [Validation](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/VALIDATION.md)。
+> Mirrored from the current bilingual handbook; source baseline and test scope are linked above.
 
-### `OnTileEffect(Action<Player, Permutation, Tile, List<Effect>, Artifact> f)`
+[中文用法与回调说明](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/zh/artifacts.md) · [English usage and callbacks](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/en/artifacts.md)
 
-麻将牌计分时触发。
+## LuaArtifactBuilder
 
-* **参数**
+Namespace: `Aotenjo` · [源码 / source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/src/API/Artifact/LuaArtifactBuilder.cs)
 
-  * `Player player`: 当前玩家
-  * `Permutation perm`: 当前组合（面子、雀头等）
-  * `Tile tile`: 触发效果的 Tile
-  * `List<Effect> effects`: 可向其中添加的计分效果
-  * `Artifact artifact`: 当前遗物实例
-
----
-
-### `OnTilePostEffect(Action<Player, Permutation, Tile, List<Effect>, Artifact> f)`
-
-麻将牌计分后触发。参数与 `OnTileEffect` 相同。
-
----
-
-### `OnUnusedTileEffect(Action<Player, Permutation, Tile, List<Effect>, Artifact> f)`
-
-一枚麻将牌被此遗物观赏时触发。参数与 `OnTileEffect` 相同。
-
----
-
-## Block 相关
-
-### `OnBlockEffect(Action<Player, Permutation, Block, List<Effect>, Artifact> f)`
-
-当 Block（面子）触发计分效果时触发。
-
-* **参数**
-
-  * `Player player`: 当前玩家
-  * `Permutation perm`: 当前组合
-  * `Block block`: 触发的 Block
-  * `List<Effect> effects`: 可加入的效果列表
-  * `Artifact artifact`: 当前遗物实例
-
----
-
-### `OnBlockAnimEffect(Action<Player, Permutation, Block, List<IAnimationEffect>, Artifact> f)`
-
-更泛用的OnBlockEffect, 可以穿插非OnBlock的计分效果
-
-* `List<IAnimationEffect>` 用于加入泛计分效果。
-
----
-
-## 自身与回合
-
-### `OnSelfEffect(Action<Player, Permutation, List<Effect>, Artifact> f)`
-
-触发遗物自身计分效果时调用。
-
----
-
-### `OnRoundEndEffect(Action<Player, Permutation, List<IAnimationEffect>, Artifact> f)`
-
-每小局结束时调用。
-
-* 可以用来触发结算动画或状态重置。
-
----
-
-## 生命周期
-
-### `OnObtain(Action<Player, Artifact> f)`
-
-当遗物被玩家获得时触发。
-
-### `OnRemoved(Action<Player, Artifact> f)`
-
-当遗物从玩家移除时触发。
-
-### `PreGameInitialized(Action<Player, Artifact> f)`
-
-在对局初始化前触发。
-
-### `ResetArtifactState(Action<Player, Artifact> f)`
-
-用于重置遗物内部状态。
-
----
-
-## 订阅
-
-### `OnSubscribeToPlayer(Action<Player, Artifact> f)`
-
-当遗物挂载到玩家时调用，可以在这里订阅玩家事件。
-
-### `OnUnsubscribeToPlayer(Action<Player, Artifact> f)`
-
-当遗物从玩家卸载时调用，用于解除订阅。
+```csharp
+public static LuaArtifactBuilder Create(string name, Rarity rarity);
+public LuaArtifactBuilder WithHighlight(Func<Tile, Player, Artifact, bool> f);
+public LuaArtifactBuilder WithAvailability(Func<Player, Artifact, bool> f);
+public LuaArtifactBuilder WithDescription(Func<Player, Func<string, string>, Artifact, string> f);
+public LuaArtifactBuilder WithInShopDescription(Func<Player, Func<string, string>, Artifact, string> f);
+public LuaArtifactBuilder WithAdditionalInfo(Func<Player, Artifact, (string, double)> f);
+public LuaArtifactBuilder WithNameWithColor(Func<Player, Artifact, string> f);
+public LuaArtifactBuilder WithName(Func<Player, Artifact, string> f);
+public LuaArtifactBuilder WithSubHeader(Func<Player, Artifact, string> f);
+public LuaArtifactBuilder WithSpriteID(Func<Player, Artifact, string> f);
+public LuaArtifactBuilder OnObtain(Action<Player, Artifact> f);
+public LuaArtifactBuilder OnRemoved(Action<Player, Artifact> f);
+public LuaArtifactBuilder PreGameInitialized(Action<Player, Artifact> f);
+public LuaArtifactBuilder ResetArtifactState(Action<Player, Artifact> f);
+public LuaArtifactBuilder OnTileEffect(Action<Player, Permutation, Tile, List<Effect>, Artifact> f);
+public LuaArtifactBuilder OnTilePostEffect(Action<Player, Permutation, Tile, List<Effect>, Artifact> f);
+public LuaArtifactBuilder OnDiscardTileEffect(Action<Player, Tile, List<IAnimationEffect>, bool, bool, Artifact> f);
+public LuaArtifactBuilder OnUnusedTileEffect(Action<Player, Permutation, Tile, List<Effect>, Artifact> f);
+public LuaArtifactBuilder OnBlockEffect(Action<Player, Permutation, Block, List<Effect>, Artifact> f);
+public LuaArtifactBuilder OnBlockAnimEffect(Action<Player, Permutation, Block, List<IAnimationEffect>, Artifact> f);
+public LuaArtifactBuilder OnSelfEffect(Action<Player, Permutation, List<Effect>, Artifact> f);
+public LuaArtifactBuilder OnRoundEndEffect(Action<Player, Permutation, List<IAnimationEffect>, Artifact> f);
+public LuaArtifactBuilder OnSubscribeToPlayer(Action<Player, Artifact> f);
+public LuaArtifactBuilder OnUnsubscribeToPlayer(Action<Player, Artifact> f);
+public LuaArtifactBuilder WithDeckIn(string[] ids);
+public LuaArtifactBuilder WithDeckBlocked(string[] ids);
+public LuaArtifactBuilder WithSetIn(string[] ids);
+public LuaArtifactBuilder WithSetBlocked(string[] ids);
+public LuaArtifactBuilder WithMaterialRequired(string[] ids);
+public LuaArtifact Build();
+public LuaCraftableArtifact BuildCraftable();
+public LuaCraftableArtifact BuildAndRegisterCraftable();
+public LuaArtifact BuildAndRegister();
+```

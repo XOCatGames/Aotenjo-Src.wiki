@@ -1,0 +1,1 @@
+[中文](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/zh/README.md) · [English](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/en/README.md) · [Edit canonical docs](https://github.com/XOCatGames/Aotenjo-Src/tree/main/docs) · `python tools/sync_wiki.py --wiki-root ../Aotenjo-Src.wiki`
