@@ -1,4 +1,4 @@
-> 本页同步自[中英双语模组手册](https://github.com/XOCatGames/Aotenjo-Src/blob/main/README.md)，源码基准和验证边界见 [Source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/SOURCE.md) / [Validation](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/VALIDATION.md)。
+> 本页与[中英双语模组教程](https://github.com/XOCatGames/Aotenjo-Src/blob/main/README.md)同步更新。想了解参考的源码和已经做过的检查，可以查看 [Source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/SOURCE.md) / [Validation](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/VALIDATION.md)。
 > Mirrored from the current bilingual handbook; source baseline and test scope are linked above.
 
 # ID 目录 / ID catalogs

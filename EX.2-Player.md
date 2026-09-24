@@ -1,9 +1,9 @@
-> 本页同步自[中英双语模组手册](https://github.com/XOCatGames/Aotenjo-Src/blob/main/README.md)，源码基准和验证边界见 [Source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/SOURCE.md) / [Validation](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/VALIDATION.md)。
+> 本页与[中英双语模组教程](https://github.com/XOCatGames/Aotenjo-Src/blob/main/README.md)同步更新。想了解参考的源码和已经做过的检查，可以查看 [Source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/SOURCE.md) / [Validation](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/VALIDATION.md)。
 > Mirrored from the current bilingual handbook; source baseline and test scope are linked above.
 
-[中文对象速查与食谱](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/zh/cookbook.md) · [English object guide and recipes](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/en/cookbook.md)
+[中文方法说明与玩法示例](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/zh/cookbook.md) · [English object guide and recipes](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/en/cookbook.md)
 
-C# 公开声明不等于每个平台都已生成 Lua/AOT 绑定；优先使用教程演示的接口。
+下面整理了 C# 中的公开方法，方便查询参数。部分方法在不同平台上的 Lua/AOT 绑定可能不同，建议先从教程演示过的接口开始。
 
 Public C# declarations do not guarantee Lua/AOT bindings on every platform; start with the demonstrated APIs.
 

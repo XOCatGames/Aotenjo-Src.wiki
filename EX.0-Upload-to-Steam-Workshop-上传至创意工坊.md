@@ -1,15 +1,19 @@
-> 本页同步自[中英双语模组手册](https://github.com/XOCatGames/Aotenjo-Src/blob/main/README.md)，源码基准和验证边界见 [Source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/SOURCE.md) / [Validation](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/VALIDATION.md)。
+> 本页与[中英双语模组教程](https://github.com/XOCatGames/Aotenjo-Src/blob/main/README.md)同步更新。想了解参考的源码和已经做过的检查，可以查看 [Source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/SOURCE.md) / [Validation](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/VALIDATION.md)。
 > Mirrored from the current bilingual handbook; source baseline and test scope are linked above.
 
-## 分享安装包与 Workshop
+## 5. 打包并上传创意工坊
 
-分享一个包含模组根目录的 ZIP，解压后直接有 `mods/你的文件夹/modinfo.json`。不要放入游戏 EXE、src、Unity Library、日志或自己的存档。每个示例包含 `img.png`，你可以换成自己的预览图；512×512以内是本教程的建议值，不是本次源码里验证出的服务端硬限制。
+测试完成后，把自己的模组文件夹打包成 ZIP。其他玩家解压到 `mods` 后，应该能直接找到 `mods/你的文件夹/modinfo.json`，里面只放模组需要的文件，不要把游戏 EXE、src、Unity Library、日志或自己的存档一起打包。
 
-安装并验证本地模组后，在游戏模组管理器选择它并点击上传至创意工坊。上传器使用 name、description、整个模组目录和根目录 `img.png`。Steam 需要已连接；按 Steam 提示完成必要的创作者协议。新项目以 Private 可见性创建，检查页面后再改为公开。
+示例中的 `img.png` 是预览图，可以换成自己的图片。教程建议先使用512×512以内的尺寸；这个尺寸是制作建议，并不是从当前源码确认的服务端上限。
 
-首次发布保留 Workshop 页面中的 item ID。后续在同一个模组清单里写 `"workshopId": "你的item ID"`，再次上传更新该项目；省略会创建新项目。只用自己的项目 ID。上传器不会替你验证 Lua。
+想发布到 Workshop，先确认本地模组已经能正常运行，再打开游戏的模组管理器，选中它并点击上传至创意工坊。上传时会使用清单中的 name、description、整个模组文件夹，以及根目录的 `img.png`。
 
-发布前完成上表，移除调试开关，说明测试过的游戏版本、模组版本、依赖、存档兼容范围和改动。最后在干净的 mods 目录解压你将分享的 ZIP 再测一次。
+上传前保持 Steam 已连接，并按提示完成需要的创作者协议。新项目默认以 Private 状态创建，可以先打开项目页面检查名字、介绍和预览图，确认无误后再改成公开。
+
+第一次上传后，记下自己 Workshop 页面的 item ID。以后更新时，在同一个模组的清单里加上 `"workshopId": "你的item ID"`，再上传就会更新原来的项目。如果没有填写，会创建一个新项目；这里要使用自己的项目 ID。
+
+上传工具不会检查 Lua 效果是否正确，所以发布前还是要把上面的测试做完，删掉调试开关，并在介绍里写清楚测试过的游戏版本、模组版本、依赖、存档兼容情况和本次改动。最后，把准备分享的 ZIP 解压到一个干净的 `mods` 目录，再按玩家的安装方式试一次。
 
 ## ZIP packages and Workshop
 
@@ -21,4 +25,4 @@ Record the first upload's item ID. For updates, add `"workshopId": "your item ID
 
 Before publishing, complete the matrix, remove debug switches, and describe the tested game build, mod version, dependencies, save compatibility, and changes. Finally, extract the exact ZIP you will share into a clean mods directory and test once more.
 
-先完成[七个示例验收表](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/zh/testing.md)。 Complete the [acceptance matrix](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/en/testing.md) before publishing.
+发布前，记得先按[示例测试步骤](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/zh/testing.md)在游戏里试一遍。 Complete the [acceptance matrix](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/en/testing.md) before publishing.

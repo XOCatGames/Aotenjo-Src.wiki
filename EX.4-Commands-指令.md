@@ -1,13 +1,17 @@
-> 本页同步自[中英双语模组手册](https://github.com/XOCatGames/Aotenjo-Src/blob/main/README.md)，源码基准和验证边界见 [Source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/SOURCE.md) / [Validation](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/VALIDATION.md)。
+> 本页与[中英双语模组教程](https://github.com/XOCatGames/Aotenjo-Src/blob/main/README.md)同步更新。想了解参考的源码和已经做过的检查，可以查看 [Source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/SOURCE.md) / [Validation](https://github.com/XOCatGames/Aotenjo-Src/blob/main/docs/VALIDATION.md)。
 > Mirrored from the current bilingual handbook; source baseline and test scope are linked above.
 
-## 开启测试控制台
+## 2. 开启测试控制台
 
-在测试模组 `init()` 里临时写 `CS.Constants.CONSOLE_ENABLED = true`，完整重启，进入测试新局，按 F2。这个类型是游戏运行时的全局类型，不在当前公开源码快照中。旧版、不同平台可能没有该开关。它报错时删掉该行；通过正常游玩/图鉴测试可用功能，记录发行版信息，不要为了测试而修改真实存档。发布包不要留该开关。
+为了方便拿到刚做好的遗物和牌，可以在测试模组的 `init()` 中临时加上 `CS.Constants.CONSOLE_ENABLED = true`。保存后完整重启游戏，开一个测试用的新局，按 F2 打开控制台。
 
-| 指令 | 例子 | 精确含义 |
+这里的 `Constants` 是游戏运行时的全局类型，没有包含在本次公开源码中。旧版本或其他平台可能没有这个开关；如果它报错，先删掉这一行，通过正常游玩和图鉴检查已有功能，并记下测试的游戏版本。测试请使用单独的新存档，发布模组时也要删掉这个调试开关。
+
+控制台中常用的指令如下：
+
+| 指令 | 例子 | 作用 |
 | --- | --- | --- |
-| `give` | `give tutorial_artifact:coin_twos` | 获得已注册藏品；正常槽位与规则仍适用 |
+| `give` | `give tutorial_artifact:coin_twos` | 获得已注册遗物；正常槽位与规则仍适用 |
 | `addSlot` | `addSlot 3` | 增加3个槽位，便于组合测试 |
 | `setHand` | `setHand 222m333p` | 替换手牌；m万、p饼、s索、z字牌；不要在正在计分时调用 |
 | `setMat` | `setMat 0-2 tutorial_gems:ruby` | 设置索引0、1、2的材质，区间两端都包含 |
@@ -17,7 +21,7 @@
 | `seed` | `seed` | 显示当前种子 |
 | `help` | `help` | 列出当前发行版可用命令 |
 
-以实际 `help` 和错误提示为准。某些旧指令的索引、范围语义不同，例如不要把 `setMat` 的包含末端规则套到旧版 `setCorrupted`。
+记不清指令时，可以先输入 `help`，查看当前版本支持的用法，再按错误提示调整。不同指令的下标和范围规则也可能不同，例如这里 `setMat` 的范围包含末端，但旧版 `setCorrupted` 不能直接套用这个规则。
 
 ## Enable a test console
 
