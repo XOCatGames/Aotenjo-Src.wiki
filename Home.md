@@ -18,6 +18,7 @@ Start with basic Lua syntax and build custom artifacts, yakus, tile materials, c
 - [图片与本地化 / Assets and localization](https://github.com/XOCatGames/Aotenjo-Src/wiki/8.-Assets-and-Localization-%E5%9B%BE%E7%89%87%E4%B8%8E%E6%9C%AC%E5%9C%B0%E5%8C%96)
 - [更多玩法示例 / Gameplay cookbook](https://github.com/XOCatGames/Aotenjo-Src/wiki/9.-Cookbook-%E7%8E%A9%E6%B3%95%E9%A3%9F%E8%B0%B1)
 - [测试与发布 / Testing and publishing](https://github.com/XOCatGames/Aotenjo-Src/wiki/10.-Testing-and-Publishing-%E6%B5%8B%E8%AF%95%E4%B8%8E%E5%8F%91%E5%B8%83)
+- [术语（仅 0.7.1.0+） / Terms (0.7.1.0+ only)](https://github.com/XOCatGames/Aotenjo-Src/wiki/11.-Glossary-Terms-%E6%9C%AF%E8%AF%AD)
 
 ## 查询 / Reference
 
