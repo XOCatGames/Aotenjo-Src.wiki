@@ -20,6 +20,9 @@ Start with basic Lua syntax and build custom artifacts, yakus, tile materials, c
 - [测试与发布 / Testing and publishing](https://github.com/XOCatGames/Aotenjo-Src/wiki/10.-Testing-and-Publishing-%E6%B5%8B%E8%AF%95%E4%B8%8E%E5%8F%91%E5%B8%83)
 - [术语（仅 0.7.1.0+） / Terms (0.7.1.0+ only)](https://github.com/XOCatGames/Aotenjo-Src/wiki/11.-Glossary-Terms-%E6%9C%AF%E8%AF%AD)
 
+**版本要求：术语注册和动态牌体的四个外观回调（`WithSpriteID`、`WithSpriteNamespaceID`、`WithOrnamentSpriteID`、`WithShadowID`）仅在 0.7.1.0 及之后版本可用，0.7.0.x 不支持。**
+**Version requirement: glossary registration and the four dynamic body callbacks (`WithSpriteID`, `WithSpriteNamespaceID`, `WithOrnamentSpriteID`, `WithShadowID`) require 0.7.1.0 or later; they are unavailable in 0.7.0.x.**
+
 ## 查询 / Reference
 
 - [API 签名与源码 / API signatures and source](https://github.com/XOCatGames/Aotenjo-Src/blob/main/reference/api-signatures.md)
